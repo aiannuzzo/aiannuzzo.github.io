@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRDmethod | CShape Lab</title>
+<meta name="description" content="PRDmethod: mechanisms and forces for block masonry structures.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="https://www.cshapelab.com"><img class="logo" src="img/cshape_lab_logo.png" width="512" height="256" alt="CShape Lab"></a>
+    <div>
+      <h1>PRDmethod</h1>
+      <p class="lead">Mechanisms and forces for block masonry structures</p>
+      <p class="byline">by Antonino Iannuzzo, University of Sannio, <a href="mailto:antonino.iannuzzo@unisannio.it">antonino.iannuzzo@unisannio.it</a></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <p>PRDmethod implements the Piecewise Rigid Displacement (PRD) method, an energy-based framework for studying the mechanical response of masonry structures. The software is a standalone program with its own graphical interface, designed for the usual needs of this kind of analysis. It covers the whole workflow, from the detection of the interfaces to the solution, and offers several analyses: equilibrium check, displacement capacity under settlements of the supports, load-bearing capacity under increasing loads and pseudo-static seismic analysis. Geometries come from the parametric catalogue of the program or are imported from CAD software, for example as <code>.obj</code> files drawn in Rhino.</p>
+    <p>Classical limit analysis answers how much load a structure can carry and which load brings it to collapse. Here limit analysis becomes part of a wider framework, built on two energy minima: the total potential energy and the complementary energy. Through duality they join the kinematic problem and the equilibrium problem, and together they solve the boundary value problem. Originally developed under Heyman’s assumptions, the implementation now includes Coulomb friction and rigid and elastic interface formulations. Non-associated plastic flow is treated through an iterative procedure, with admissibility and convergence checks.</p>
+    <p>A structure is represented as an assembly of blocks interacting through no-tension interfaces. Depending on the selected analysis, PRDmethod computes displacement mechanisms, interface openings and internal forces. It supports the study of imposed support displacements, load-bearing capacity and the evolution of mechanisms through incremental large-displacement analyses in the plane. The computed forces satisfy equilibrium with the external actions and help interpret how loads are transferred through the structure under the prescribed boundary conditions. Available combinations of contact laws and analysis types, together with their limitations, are specified in the user guide.</p>
+    <p>The development of PRDmethod builds on the author’s doctoral dissertation <a href="#ref-1">[1]</a> and subsequent research with collaborators. The relevant publications are listed below. If you use PRDmethod or PRDmethod 2D in a publication, please cite the specific software version through its DOI and include the methodological references relevant to your analysis. Images exported from the program viewers include the CShape Lab logo. Please retain the logo when reproducing these images.</p>
+  </section>
+
+  <p class="compare">PRDmethod 2D implements the PRD method with Heyman's model only: rigid blocks, no tensile strength, unlimited compressive strength, no sliding. Extended models, also in 2D, with other contact laws and types of interfaces (Coulomb friction, elastic interfaces) and with 3D analyses, are available in PRDmethod.</p>
+
+  <section class="tabs" aria-label="Software">
+    <input type="radio" name="tab" id="tab-prdmethod" checked>
+    <label for="tab-prdmethod">PRDmethod <span class="tag">1.0</span></label>
+    <input type="radio" name="tab" id="tab-2d">
+    <label for="tab-2d">PRDmethod 2D <span class="tag">1.0</span></label>
+
+    <div class="panel" id="panel-prdmethod">
+      <h2>PRDmethod 1.0, Learning Edition</h2>
+      <p>Three-dimensional assemblies of rigid blocks: collapse load and settlements, in small displacements, and in large displacements for plane problems, with the results shown in an interactive viewer. Limitations concerning the interface models and the use of large displacements in the analyses are reported in the related user&rsquo;s guide. The program is distributed as an installer for Windows.</p>
+      <ul>
+        <li>Free for non-commercial use (personal study, research and teaching).</li>
+        <li>The Learning Edition analyses models of at most 42 solids, supports and welded parts included.</li>
+        <li>DOI: <a href="https://doi.org/10.5281/zenodo.24869190">10.5281/zenodo.24869190</a></li>
+      </ul>
+      <p class="downloads"><a class="button" href="https://github.com/aiannuzzo/PRDmethod/releases/latest">Download for Windows from GitHub</a>
+        <a class="button secondary" href="https://doi.org/10.5281/zenodo.24869189">Download for Windows from Zenodo</a></p>
+      <p class="platform">The Windows program is not digitally signed: Windows may show a warning before running the setup.<br>
+        macOS version coming soon.</p>
+
+      <figure class="video">
+        <video src="video/cross_vault_collapse_non_associated.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <figcaption>Computed with the full research version of PRDmethod. Cross vault of 256 blocks, non-associated Coulomb friction: settlement of a support, increasing levels of horizontal force, collapse.</figcaption>
+      </figure>
+      <div class="figures">
+      <figure>
+        <img class="cell" src="img/dome_collapse_forces.png" width="1883" height="1112" alt="Rendered view of the hemispherical dome, with the contact forces">
+        <img class="below cell" src="img/dome_collapse_mechanism.png" width="1883" height="1112" alt="Rendered view of the hemispherical dome, displaced configuration">
+        <figcaption>Hemispherical dome of 60 voussoirs (5 rings of 12, with oculus; intrados radius 3.00&nbsp;m, thickness 0.35&nbsp;m) under horizontal loads proportional to the weights, along x; Coulomb friction, &mu;&nbsp;=&nbsp;0.8. Collapse multiplier 0.636. Above, transparent blocks with the resultants of the contact forces at the pressure points (green arrows) on the displaced configuration, displacements amplified (amplitude 0.335&nbsp;m); below, the same configuration rendered, with the hinges (red), without forces.</figcaption>
+      </figure>
+      <figure>
+        <img class="cell" src="img/cross_vault_settlement_forces.png" width="1974" height="1251" alt="Rendered view of the cross vault, with the contact forces">
+        <img class="below cell" src="img/cross_vault_settlement_mechanism.png" width="1974" height="1251" alt="Rendered view of the cross vault, displaced configuration">
+        <figcaption>Cross vault of 96 voussoirs (two semicircular barrels of span 4&nbsp;m, thickness 0.25&nbsp;m) on four piers; one pier moved 1&nbsp;cm outward along the diagonal; Coulomb friction, &mu;&nbsp;=&nbsp;0.8. Above, transparent blocks with the resultants of the contact forces at the pressure points (green arrows) on the displaced configuration, displacements amplified 8 times, initial position of the pier in outline; below, the same configuration rendered, with the hinges (red), without forces.</figcaption>
+      </figure>
+      </div>
+      <p class="note">The figures are rendered views of the results viewer of PRDmethod 1.0, computed in small displacements; the movements are drawn amplified. The dome of 60 voussoirs and the cross vault of 96 voussoirs exceed the limit of the Learning Edition: they were computed with the full research version of PRDmethod.</p>
+
+      <h3>Installation</h3>
+      <p>The program includes everything it needs: no other software and no internet connection are required.</p>
+      <p>Requirements: Windows 10 or 11, 64 bit.</p>
+      <ol>
+        <li>Download <code>PRDmethod_1.0_setup.exe</code> from the latest release on GitHub or from Zenodo.</li>
+        <li>Start the setup with a double click and accept the licence and the specific approval.</li>
+        <li>Choose the installation for the current user only (default, no administrator rights) or for all the users, and the folder.</li>
+        <li>At the end of the setup, press <em>Open PRDmethod</em>.</li>
+      </ol>
+      <p>The user guide is opened from the program with the button <em>Guide</em>.</p>
+
+      <h3>Licence</h3>
+      <p>Free of charge for non-commercial use: personal study, research and teaching. Professional use requires a separate licence, available on request from the author. Publications that use results obtained with PRDmethod cite the relevant works listed under <a href="#cite">How to cite</a>. The full text is in the file <code>LICENSE.txt</code> of the release.</p>
+    </div>
+
+    <div class="panel" id="panel-2d">
+      <h2>PRDmethod 2D 1.0</h2>
+      <p>PRD method for two-dimensional assemblies of rigid blocks, with Heyman's model only: rigid blocks, no tensile strength, unlimited compressive strength, no sliding. The number of blocks is not limited. The program is distributed as an installer for Windows, with a user guide. Extended models, with other contact laws and types of interfaces (Coulomb friction, elastic interfaces) and with 3D analyses, are available in PRDmethod.</p>
+      <ul>
+        <li>Free for non-commercial use (personal study, research and teaching).</li>
+        <li>DOI: <a href="https://doi.org/10.5281/zenodo.24869074">10.5281/zenodo.24869074</a></li>
+      </ul>
+      <p class="downloads"><a class="button" href="https://github.com/aiannuzzo/PRDmethod2D/releases/latest">Download for Windows from GitHub</a>
+        <a class="button secondary" href="https://doi.org/10.5281/zenodo.24869073">Download for Windows from Zenodo</a></p>
+      <p class="platform">The Windows program is not digitally signed: Windows may show a warning before running the setup.<br>
+        macOS version coming soon.</p>
+
+      <div class="figures">
+      <figure>
+        <img src="img/cathedral_2d_collapse.gif" width="820" height="617" alt="Animation: cross-section of a Gothic cathedral while the third pillar settles, up to the last configuration in equilibrium">
+        <figcaption>Cross-section of a Gothic cathedral (276 blocks, 4 supports, density 1800&nbsp;kg/m<sup>3</sup>), case from <a href="#ref-8">[8]</a>. The support of the third pillar from the left moves downwards in large displacements, 1&nbsp;cm per step, up to the displacement capacity of 1.81&nbsp;m; the frames, from 0 to 1.81&nbsp;m, are 45 of the 183 configurations in equilibrium. Resultants of the contact forces (green), hinges (red), line of pressures, initial configuration dashed.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arch_2d_settlement_load.gif" width="820" height="508" alt="Animation: semicircular arch after a settlement of one support, under a vertical load at one third of the span that increases up to the collapse, and the collapse mechanism">
+        <figcaption>Semicircular arch of 30 voussoirs (inner radius 1.0&nbsp;m, thickness 0.2&nbsp;m, density 2500&nbsp;kg/m<sup>3</sup>). The right support moves outwards by 0.100&nbsp;m in large displacements, 5&nbsp;mm per step (about 40&nbsp;% of the displacement capacity, 0.245&nbsp;m, so that the arch is cracked but far from collapse); a vertical force of 1&nbsp;kN at one third of the span from the left support, multiplied by a factor increasing in steps of 0.1, is then applied on the displaced configuration up to the collapse multiplier 2.770; the last frames show the collapse mechanism (four hinges), displacements amplified. Resultants of the contact forces (green), hinges (red), line of pressures.</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="cite" class="cite">
+    <h2>How to cite</h2>
+    <p>If you use PRDmethod or PRDmethod 2D in a publication, please cite the software through its DOI and cite the works of the PRD method listed below that are relevant to your work. Images produced with the viewer of the programs are published with the CShape Lab logo.</p>
+    <ol>
+      <li id="ref-1">Iannuzzo, A. (2017). <em>A new rigid block model for masonry structures</em>. PhD thesis, University of Naples Federico II. <a href="https://doi.org/10.6093/UNINA/FEDOA/11732">https://doi.org/10.6093/UNINA/FEDOA/11732</a></li>
+      <li>Iannuzzo, A. (2026). <em>PRDmethod 1.0, Learning Edition: mechanisms and forces for block masonry structures</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24869190">https://doi.org/10.5281/zenodo.24869190</a></li>
+      <li>Iannuzzo, A. (2026). <em>PRDmethod 2D 1.0: mechanisms and forces for block masonry with Heyman's model</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24869074">https://doi.org/10.5281/zenodo.24869074</a></li>
+      <li>Iannuzzo, A., Angelillo, M., De Chiara, E., De Guglielmo, F., De Serio, F., Ribera, F., Gesualdo, A. (2018). Modelling the cracks produced by settlements in masonry structures. <em>Meccanica</em>, 53(7), 1857-1873. <a href="https://doi.org/10.1007/s11012-017-0721-2">https://doi.org/10.1007/s11012-017-0721-2</a></li>
+      <li>Iannuzzo, A. (2019). Energy based fracture identification in masonry structures: the case study of the church of "Pietà dei Turchini". <em>Journal of Mechanics of Materials and Structures</em>, 14(5), 683-702. <a href="https://doi.org/10.2140/jomms.2019.14.683">https://doi.org/10.2140/jomms.2019.14.683</a></li>
+      <li>Iannuzzo, A., Olivieri, C., Fortunato, A. (2019). Displacement capacity of masonry structures under horizontal actions via PRD method. <em>Journal of Mechanics of Materials and Structures</em>, 14(5), 703-718. <a href="https://doi.org/10.2140/jomms.2019.14.703">https://doi.org/10.2140/jomms.2019.14.703</a></li>
+      <li>Iannuzzo, A., Van Mele, T., Block, P. (2020). Piecewise rigid displacement (PRD) method: a limit analysis-based approach to detect mechanisms and internal forces through two dual energy criteria. <em>Mechanics Research Communications</em>, 107, 103557. <a href="https://doi.org/10.1016/j.mechrescom.2020.103557">https://doi.org/10.1016/j.mechrescom.2020.103557</a></li>
+      <li id="ref-8">Iannuzzo, A., Dell'Endice, A., Van Mele, T., Block, P. (2021). Numerical limit analysis-based modelling of masonry structures subjected to large displacements. <em>Computers &amp; Structures</em>, 242, 106372. <a href="https://doi.org/10.1016/j.compstruc.2020.106372">https://doi.org/10.1016/j.compstruc.2020.106372</a></li>
+      <li>Olivieri, C., Iannuzzo, A., Fortunato, A., DeJong, M. (2022). The effect of concentrated loads on open-well masonry spiral stairs. <em>Engineering Structures</em>, 272, 114952. <a href="https://doi.org/10.1016/j.engstruct.2022.114952">https://doi.org/10.1016/j.engstruct.2022.114952</a></li>
+      <li>Perelli, F. L., De Gregorio, D., Montanino, A., Olivieri, C., Maddaloni, G., Iannuzzo, A. (2023). Energy-based modelling of in-plane fragility curves for the 2D ultimate capacity of Italian masonry buildings. <em>Frontiers in Built Environment</em>, 9, 1127523. <a href="https://doi.org/10.3389/fbuil.2023.1127523">https://doi.org/10.3389/fbuil.2023.1127523</a></li>
+      <li>Angelillo, M., Iannuzzo, A., Montanino, A. (2023). Discretised continuum approaches: from continuum to dis-continuum. In <em>Discrete Computational Mechanics of Masonry Structures</em> (pp. 95-163). Springer Nature Switzerland, Cham. <a href="https://doi.org/10.1007/978-3-031-32476-5_3">https://doi.org/10.1007/978-3-031-32476-5_3</a></li>
+      <li>Iannuzzo, A., Gesualdo, A., Olivieri, C., Montanino, A. (2023). 3D exploration of internal stresses due to lateral loads and foundation movements in a semicircular arch. In <em>Computational Methods in Structural Dynamics and Earthquake Engineering (COMPDYN 2023)</em>, 2476-2491. <a href="https://www.scopus.com/pages/publications/85175847244">https://www.scopus.com/pages/publications/85175847244</a></li>
+      <li>Iannuzzo, A., Montanino, A. (2024). A limit analysis-based CASS approach for the in-plane seismic capacity of masonry façades. <em>International Journal of Solids and Structures</em>, 289, 112633. <a href="https://doi.org/10.1016/j.ijsolstr.2023.112633">https://doi.org/10.1016/j.ijsolstr.2023.112633</a></li>
+      <li>Fabbrocino, F., Olivieri, C., Luciano, R., Vaiano, G., Maddaloni, G., Iannuzzo, A. (2024). Seismic performance of historic masonry buildings: a comparative analysis of equivalent frame and block-based methods. <em>Alexandria Engineering Journal</em>, 109, 359-375. <a href="https://doi.org/10.1016/j.aej.2024.08.043">https://doi.org/10.1016/j.aej.2024.08.043</a></li>
+      <li>Iannuzzo, A., Musone, V., Ruocco, E. (2024). A neural network-based automated methodology to identify the crack causes in masonry structures. <em>Computer-Aided Civil and Infrastructure Engineering</em>, 39(24), 3769-3785. <a href="https://doi.org/10.1111/mice.13311">https://doi.org/10.1111/mice.13311</a></li>
+      <li>Iannuzzo, A., Mallardo, V. (2025). A novel approach to model differential settlements and crack patterns in masonry structures. <em>Engineering Structures</em>, 323, 119220. <a href="https://doi.org/10.1016/j.engstruct.2024.119220">https://doi.org/10.1016/j.engstruct.2024.119220</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p>Antonino Iannuzzo, University of Sannio, Benevento, Italy. Contact: <a href="mailto:antonino.iannuzzo@unisannio.it">antonino.iannuzzo@unisannio.it</a></p>
+    <p class="small">&copy; 2026 Antonino Iannuzzo. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
